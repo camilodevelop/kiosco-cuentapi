@@ -75,7 +75,7 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({ naviga
                 </Text>
               )}
             </View>
-            <Text style={styles.price}>${item.price.toFixed(2)}</Text>
+            <Text style={styles.price}>${Math.round(item.price).toLocaleString('es-CO')}</Text>
           </View>
 
           <Text style={styles.description}>{item.description}</Text>
@@ -129,7 +129,7 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({ naviga
           <View>
             <Text style={styles.totalLabel}>Total</Text>
             <Text style={styles.totalPrice}>
-              ${(item.price * quantity).toFixed(2)}
+              ${Math.round(item.price * quantity).toLocaleString('es-CO')}
             </Text>
           </View>
           <Button

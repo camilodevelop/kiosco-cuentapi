@@ -30,7 +30,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ item, onPress }) => {
         <Text style={styles.description} numberOfLines={2}>{item.description}</Text>
         
         <View style={styles.footer}>
-          <Text style={styles.price}>${item.price.toFixed(2)}</Text>
+          <Text style={styles.price}>${Math.round(item.price).toLocaleString('es-CO')}</Text>
           {item.spiceLevel && (
             <Text style={styles.spice}>
               {'🌶️'.repeat(item.spiceLevel)}

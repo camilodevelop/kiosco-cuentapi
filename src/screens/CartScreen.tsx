@@ -93,7 +93,7 @@ export const CartScreen: React.FC<CartScreenProps> = ({ navigation }) => {
                       }
                     />
                     <Text style={styles.itemPrice}>
-                      ${(cartItem.item.price * cartItem.quantity).toFixed(2)}
+                      ${Math.round(cartItem.item.price * cartItem.quantity).toLocaleString('es-CO')}
                     </Text>
                   </View>
                 </View>
@@ -105,15 +105,15 @@ export const CartScreen: React.FC<CartScreenProps> = ({ navigation }) => {
           <View style={styles.summary}>
             <View style={styles.summaryRow}>
               <Text style={styles.summaryLabel}>Subtotal</Text>
-              <Text style={styles.summaryValue}>${subtotal.toFixed(2)}</Text>
+              <Text style={styles.summaryValue}>${Math.round(subtotal).toLocaleString('es-CO')}</Text>
             </View>
             <View style={styles.summaryRow}>
               <Text style={styles.summaryLabel}>IVA (16%)</Text>
-              <Text style={styles.summaryValue}>${tax.toFixed(2)}</Text>
+              <Text style={styles.summaryValue}>${Math.round(tax).toLocaleString('es-CO')}</Text>
             </View>
             <View style={[styles.summaryRow, styles.totalRow]}>
               <Text style={styles.totalLabel}>Total</Text>
-              <Text style={styles.totalValue}>${total.toFixed(2)}</Text>
+              <Text style={styles.totalValue}>${Math.round(total).toLocaleString('es-CO')}</Text>
             </View>
 
             <Button
@@ -248,6 +248,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
     borderTopWidth: 1,
     borderTopColor: colors.border,
+    paddingBottom: spacing.xl,
     padding: spacing.xl,
   },
   summaryRow: {
@@ -266,9 +267,12 @@ const styles = StyleSheet.create({
   totalRow: {
     paddingTop: spacing.md,
     marginTop: spacing.sm,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
+    borderTopWidth: 2,
+    borderTopColor: colors.red,
     marginBottom: spacing.lg,
+    backgroundColor: colors.red + '10',
+    padding: spacing.md,
+    borderRadius: borderRadius.md,
   },
   totalLabel: {
     fontSize: fontSize.xxl,
@@ -276,8 +280,8 @@ const styles = StyleSheet.create({
     color: colors.foreground,
   },
   totalValue: {
-    fontSize: fontSize.xxl,
-    fontWeight: '700',
-    color: colors.red,
+    fontSize: 32,
+    fontWeight: '900',
+    color: colors.foreground,
   },
 });

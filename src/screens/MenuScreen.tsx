@@ -47,7 +47,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = ({ navigation, route }) => 
               <View style={styles.cartBadge}>
                 <Text style={styles.cartBadgeText}>{cartCount}</Text>
               </View>
-              <Text style={styles.cartTotal}>${cartTotal.toFixed(2)}</Text>
+              <Text style={styles.cartTotal}>${Math.round(cartTotal).toLocaleString('es-CO')}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: spacing.xl,
-    paddingBottom: 100,
+    paddingBottom: 120,
   },
   grid: {
     flexDirection: 'row',
